@@ -1,0 +1,17 @@
+.navbar {
+    background: linear-gradient(
+        rgb(11, 90, 28),
+        rgb(0, 153, 33),
+        rgba(0, 153, 33, 0)
+    );
+}
+
+.proj_title {
+    font-weight: bold;
+}
+
+.navbar a {
+    color: white;
+    font-weight: bold;
+    font-size: 14pt;
+}

@@ -6,7 +6,7 @@ const SERVER_PORT = 3000;
 var app = express();
 
 app.set("view engine", ejs);
-app.set(express.static("public"));
+app.use(express.static("public"));
 
 app.get("/", (req, res) => {
     res.render("index.ejs");
