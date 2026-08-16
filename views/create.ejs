@@ -1,0 +1,43 @@
+    <%- include("partials/header.ejs") %>
+    <link rel="stylesheet" href="styles/create_styles.css">
+    <title>Bloginator - Create</title>
+</head>
+
+<%- include("partials/navbar.ejs") %>
+
+<main>
+    <div class="container-fluid">
+        <h1 class="page_title text-center">
+            BLOG EDITOR
+        </h1>
+
+        <hr>
+
+        <div class="form_container p-3">
+            <form action="/publishBlog" method="POST">
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Post Title</span>
+                    <input type="text" id="postTitle" name="postTitle" class="form-control" placeholder="e.g. My First Blog">
+                </div>
+    
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Author</span>
+                    <input type="text" id="authorName" name="authorName" class="form-control" placeholder="e.g. John Doe">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="blogContent" class="form-label">Blog Content</label>
+                    <div class="input-group">
+                        <textarea class="form-control" id="blogContent" name="blogContent" placeholder="Enter text..." rows="15" cols="50"></textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-center">
+                    <button type="submit" class="btn btn-primary">Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<%- include("partials/footer.ejs") %>
