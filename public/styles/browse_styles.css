@@ -3,6 +3,11 @@
     font-size: 40pt;
 }
 
+.blogs_conatiner {
+    width: 100%;
+    min-height: 54vh;
+}
+
 .blog_card {
-    width: 20rem;
+    width: 100%;
 }

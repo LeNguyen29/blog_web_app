@@ -1,0 +1,31 @@
+    <%- include("partials/header.ejs") %>
+    <link rel="stylesheet" href="styles/blog_styles.css">
+    <title>Bloginator - Reading</title>
+</head>
+
+<%- include("partials/navbar.ejs") %>
+
+<main>
+    <div class="container-fluid">
+        <% if (locals.blog) { %>
+        <h1 class="page_title text-center">
+                <%= blog.postTitle %>
+        </h1>
+
+        <h2 class="author_name text-center">
+            <%= blog.authorName %>
+        </h2>
+
+        <hr>
+
+        <div class="blog_content d-flex justify-content-center">
+            <p>
+                <%= blog.blogContent %>
+            </p>
+        </div>
+        
+        <% } %>
+    </div>
+</main>
+
+<%- include("partials/footer.ejs") %>

@@ -1,6 +1,6 @@
     <%- include("partials/header.ejs") %>
     <link rel="stylesheet" href="styles/browse_styles.css">
-    <title>Bloginator - Home</title>
+    <title>Bloginator - Browse</title>
 </head>
 
 <%- include("partials/navbar.ejs") %>
@@ -14,22 +14,60 @@
 
             <hr>
 
-            <!-- <div class="container-fluid">
-                <div class="card blog_card">
-                    <img src="images/grill_burger.jpg" class="card-img-top" alt="...">
+            <div class="blogs_conatiner mb-4">
+                <div class="row row-cols-4 gy-4">
+                    <% if (locals.blogPosts) {
+                        if (blogPosts.length > 0) {
+                            blogPosts.forEach(post => { %>
+                    <div class="col d-flex align-items-center justify-content-center">
+                        <div class="card blog_card">
+                            <img src="images/grill_burger.jpg" class="card-img-top" alt="...">
 
-                    <div class="card-body">
-                        <h5 class="card-title">The Art of Burger Grilling</h5>
-                        <h6 class="card-subtitle mb-2 text-body-secondary">Author</h6>
-                        <p class="card-text">
-                            Some quick example text to build on the card title and make up the bulk of the card’s content.
-                        </p>
-                        <div class="d-flex align-items-center justify-content-end gap-2">
-                            <a href="#" class="btn btn-primary">Read More</a>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">
+                                    <%= post.postTitle %>    
+                                </h5>
+
+                                <h6 class="card-subtitle mb-2 text-body-secondary">
+                                    <%= post.authorName %>
+                                </h6>
+                                
+                                <p class="card-text">
+                                    <%= post.blogContent.slice(0, 100) + " ..." %>
+                                </p>
+                                <div class="d-flex align-items-center justify-content-end gap-2">
+                                    <form action="/deleteBlog" method="post">
+                                        <input type="hidden" name="blogId" value="<%= post.postID %>" />
+                                        <button type="submit" value="Delete" class="btn btn-danger">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                    <form action="/editBlog" method="post">
+                                        <input type="hidden" name="blogId" value="<%= post.postID %>" />
+                                        <button type="submit" value="Edit" class="btn btn-warning">
+                                            Edit
+                                        </button>
+                                    </form>
+
+                                    <form action="/readBlog" method="get">
+                                        <input type="hidden" name="blogId" value="<%= post.postID %>" />
+                                        <button type="submit" value="View" class="btn btn-primary">
+                                            Read More
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    </div>    
+                    <%      });
+                        }
+                        else {
+                            console.log("test2");
+                        }
+                    }%>
                 </div>
-            </div> -->
+            </div>
         </div>
     </div>
 </main>
